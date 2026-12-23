@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light dark;
+  --text: #1c1c1e;
+  --muted: #5c5c62;
+  --line: #d8d8dc;
+  --back: #ffffff;
+  --panel: #f2f4f3;
+  --accent: #0b6440;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #f2f2f7;
+    --muted: #b0b0b8;
+    --line: #3a3a3f;
+    --back: #121214;
+    --panel: #1d1f1e;
+    --accent: #5fd39b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+}
+
+header .app {
+  display: block;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
+
+nav a { color: var(--accent); padding: 4px 0; }
+
+nav a[aria-current="page"] { color: var(--text); font-weight: 700; text-decoration: none; }
+
+main { max-width: 720px; margin: 0 auto; padding: 8px 18px 40px; }
+
+/* 題名の最後の1文字だけが次の行に落ちないよう、行の長さをそろえる。 */
+h1, h2 { text-wrap: balance; word-break: auto-phrase; }
+
+/* アプリの名前とURLは、途中で折らない。 */
+h1.name { word-break: keep-all; }
+
+.url, .keep { white-space: nowrap; }
+
+h1 { font-size: 1.45em; line-height: 1.4; margin: 24px 0 12px; }
+
+h2 {
+  font-size: 1.1em;
+  line-height: 1.5;
+  margin: 32px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+a { color: var(--accent); }
+
+ol, ul { padding-left: 1.5em; }
+
+li { margin: 6px 0; }
+
+blockquote {
+  margin: 12px 0;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-left: 4px solid var(--accent);
+}
+
+.blank { background: #fff2b3; color: #4a3b00; padding: 0 2px; }
+
+.facts { width: 100%; border-collapse: collapse; margin: 12px 0; }
+
+.facts th, .facts td {
+  display: block;
+  text-align: left;
+  padding: 2px 0;
+}
+
+.facts th { font-weight: 700; color: var(--muted); font-size: 15px; padding-top: 12px; }
+
+.facts td { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+
+@media (min-width: 600px) {
+  .facts th, .facts td { display: table-cell; padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .facts th { width: 30%; font-size: 16px; padding-top: 12px; }
+}
+
+.menu { list-style: none; padding: 0; }
+
+.menu li { margin: 0; border-bottom: 1px solid var(--line); }
+
+.menu a { display: block; padding: 14px 4px; }
+
+footer { color: var(--muted); font-size: 14px; text-align: center; padding: 24px 16px; border-top: 1px solid var(--line); }
